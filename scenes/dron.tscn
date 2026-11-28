@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c2xkjvpw3u74s"]
+
+[ext_resource type="Texture2D" uid="uid://cpttbc337rrs6" path="res://assets/sprites/dron.png" id="1_goy6u"]
+
+[node name="Dron" type="Node2D" unique_id=1407471167]
+
+[node name="Goruntu" type="Sprite2D" parent="." unique_id=66764370]
+position = Vector2(576, 324)
+texture = ExtResource("1_goy6u")
