@@ -6,7 +6,16 @@
 [node name="Oyun" type="Node2D" unique_id=1057963244]
 script = ExtResource("1_mmfgu")
 
+[node name="Gol" type="ColorRect" parent="." unique_id=600831306]
+z_index = -1
+offset_left = 60.0
+offset_top = 480.0
+offset_right = 260.0
+offset_bottom = 600.0
+color = Color(0.02745098, 0.5058824, 1, 1)
+
 [node name="Dron" parent="." unique_id=1407471167 instance=ExtResource("1_nck5a")]
+position = Vector2(576, 324)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1915255646]
 

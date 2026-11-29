@@ -7,5 +7,4 @@
 script = ExtResource("1_o84u2")
 
 [node name="Goruntu" type="Sprite2D" parent="." unique_id=66764370]
-position = Vector2(576, 324)
 texture = ExtResource("1_goy6u")
