@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c4glcll55rycy"]
+
+[ext_resource type="Script" uid="uid://dukjirlkq6q7p" path="res://scripts/ana_menu.gd" id="1_t545a"]
+
+[node name="AnaMenu" type="Control" unique_id=16250040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t545a")
+
+[node name="Ortala" type="CenterContainer" parent="." unique_id=1915817504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Liste" type="VBoxContainer" parent="Ortala" unique_id=585794561]
+layout_mode = 2
+
+[node name="Baslik" type="Label" parent="Ortala/Liste" unique_id=1110439409]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Yeşil Drone"
+
+[node name="Hedef" type="Label" parent="Ortala/Liste" unique_id=1471015301]
+layout_mode = 2
+text = "Hedef: 60 saniyede 100 puan topla!"
+
+[node name="Basla" type="Button" parent="Ortala/Liste" unique_id=1462458938]
+layout_mode = 2
+text = "Başla"
+
+[node name="Cik" type="Button" parent="Ortala/Liste" unique_id=1675534916]
+layout_mode = 2
+text = "Çık"

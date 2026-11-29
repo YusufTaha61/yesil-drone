@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cov05fvyl26jb"]
+
+[ext_resource type="Script" uid="uid://cmfwyw85b4shy" path="res://scripts/oyun.gd" id="1_mmfgu"]
+[ext_resource type="PackedScene" uid="uid://c2xkjvpw3u74s" path="res://scenes/dron.tscn" id="1_nck5a"]
+
+[node name="Oyun" type="Node2D" unique_id=1057963244]
+script = ExtResource("1_mmfgu")
+
+[node name="Dron" parent="." unique_id=1407471167 instance=ExtResource("1_nck5a")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1915255646]
+
+[node name="Gostergeler" type="VBoxContainer" parent="HUD" unique_id=219593661]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PuanYazi" type="Label" parent="HUD/Gostergeler" unique_id=1618080036]
+layout_mode = 2
+
+[node name="SuYazi" type="Label" parent="HUD/Gostergeler" unique_id=1570180618]
+layout_mode = 2
+
+[node name="SureYazi" type="Label" parent="HUD/Gostergeler" unique_id=238015919]
+layout_mode = 2
+
+[node name="IpucuYazi" type="Label" parent="HUD/Gostergeler" unique_id=2117782548]
+layout_mode = 2
