@@ -79,6 +79,8 @@ func _process(delta):
 	if kalan_sure <= 0:
 		kalan_sure = 0
 		bitir("Süre bitti! Kaybettin.")
+		yazilari_guncelle()
+		return
 
 	su_doldurma(delta)
 
