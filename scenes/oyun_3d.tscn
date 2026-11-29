@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b6g6qia1in2hi"]
+
+[ext_resource type="Script" uid="uid://7gw0p7vvm04d" path="res://scripts/oyun_3d.gd" id="1_oyun3d"]
+
+[node name="Oyun3D" type="Node3D" unique_id=1065473286]
+script = ExtResource("1_oyun3d")
