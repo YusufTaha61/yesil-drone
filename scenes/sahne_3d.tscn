@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://dxadg1gpwei5h"]
+
+[ext_resource type="Script" uid="uid://c0s0qaj423krj" path="res://scripts/sahne_3d.gd" id="1_betik"]
+
+[sub_resource type="Environment" id="Env_ortam"]
+background_mode = 1
+background_color = Color(0.56, 0.76, 0.95, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.85, 0.8, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_zemin"]
+albedo_color = Color(0.78, 0.66, 0.4, 1)
+
+[sub_resource type="PlaneMesh" id="Mesh_zemin"]
+material = SubResource("Mat_zemin")
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="Mat_su"]
+albedo_color = Color(0.1, 0.45, 0.9, 1)
+metallic = 0.2
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_gol"]
+material = SubResource("Mat_su")
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.1
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="Mat_alev_turuncu"]
+albedo_color = Color(1, 0.45, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.4, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="Mesh_alev_buyuk"]
+material = SubResource("Mat_alev_turuncu")
+top_radius = 0.0
+bottom_radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_alev_kirmizi"]
+albedo_color = Color(0.9, 0.1, 0.05, 1)
+emission_enabled = true
+emission = Color(0.9, 0.08, 0, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="Mesh_alev_orta"]
+material = SubResource("Mat_alev_kirmizi")
+top_radius = 0.0
+bottom_radius = 0.6
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_alev_sari"]
+albedo_color = Color(1, 0.9, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="CylinderMesh" id="Mesh_alev_kucuk"]
+material = SubResource("Mat_alev_sari")
+top_radius = 0.0
+bottom_radius = 0.35
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_govde_agac"]
+albedo_color = Color(0.42, 0.28, 0.16, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_agac_govde"]
+material = SubResource("Mat_govde_agac")
+top_radius = 0.15
+bottom_radius = 0.22
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_kuru_yaprak"]
+albedo_color = Color(0.6, 0.5, 0.25, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_agac_tac"]
+material = SubResource("Mat_kuru_yaprak")
+radius = 0.8
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_dron"]
+albedo_color = Color(0.2, 0.72, 0.3, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_dron_govde"]
+material = SubResource("Mat_dron")
+size = Vector3(1.4, 0.3, 1.4)
+
+[sub_resource type="SphereMesh" id="Mesh_tank"]
+material = SubResource("Mat_su")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_pervane"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_pervane"]
+material = SubResource("Mat_pervane")
+size = Vector3(0.9, 0.04, 0.12)
+
+[node name="Sahne3D" type="Node3D" unique_id=1811432410]
+script = ExtResource("1_betik")
+
+[node name="Ortam" type="WorldEnvironment" parent="." unique_id=992323423]
+environment = SubResource("Env_ortam")
+
+[node name="Gunes" type="DirectionalLight3D" parent="." unique_id=2055490471]
+transform = Transform3D(0.8137, 0.4406, -0.379, 0, 0.6521, 0.7581, 0.5812, -0.6169, 0.5307, 0, 10, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Kamera" type="Camera3D" parent="." unique_id=1295836435]
+transform = Transform3D(1, 0, 0, 0, 0.8221, 0.5693, 0, -0.5693, 0.8221, 0, 9, 13)
+current = true
+fov = 60.0
+size = 16.0
+
+[node name="Zemin" type="MeshInstance3D" parent="." unique_id=285006733]
+mesh = SubResource("Mesh_zemin")
+
+[node name="Gol" type="MeshInstance3D" parent="." unique_id=1600192987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, -1)
+mesh = SubResource("Mesh_gol")
+
+[node name="Yangin" type="Node3D" parent="." unique_id=1602672094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -1)
+
+[node name="AlevBuyuk" type="MeshInstance3D" parent="Yangin" unique_id=1621485184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Mesh_alev_buyuk")
+
+[node name="AlevOrta" type="MeshInstance3D" parent="Yangin" unique_id=590303308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.7, 0.3)
+mesh = SubResource("Mesh_alev_orta")
+
+[node name="AlevKucuk" type="MeshInstance3D" parent="Yangin" unique_id=1094847987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.5, 0.35)
+mesh = SubResource("Mesh_alev_kucuk")
+
+[node name="Agaclar" type="Node3D" parent="." unique_id=1580544387]
+
+[node name="Agac1" type="Node3D" parent="Agaclar" unique_id=364580707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -5)
+
+[node name="Govde" type="MeshInstance3D" parent="Agaclar/Agac1" unique_id=720914230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_agac_govde")
+
+[node name="Tac" type="MeshInstance3D" parent="Agaclar/Agac1" unique_id=1388988370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("Mesh_agac_tac")
+
+[node name="Agac2" type="Node3D" parent="Agaclar" unique_id=739224773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3.5)
+
+[node name="Govde" type="MeshInstance3D" parent="Agaclar/Agac2" unique_id=1156883234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_agac_govde")
+
+[node name="Tac" type="MeshInstance3D" parent="Agaclar/Agac2" unique_id=2027738872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("Mesh_agac_tac")
+
+[node name="Agac3" type="Node3D" parent="Agaclar" unique_id=1409079298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 4.5)
+
+[node name="Govde" type="MeshInstance3D" parent="Agaclar/Agac3" unique_id=1533984364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_agac_govde")
+
+[node name="Tac" type="MeshInstance3D" parent="Agaclar/Agac3" unique_id=702660494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("Mesh_agac_tac")
+
+[node name="Dron" type="Node3D" parent="." unique_id=1501539487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.5)
+
+[node name="Govde" type="MeshInstance3D" parent="Dron" unique_id=923475846]
+mesh = SubResource("Mesh_dron_govde")
+
+[node name="SuTanki" type="MeshInstance3D" parent="Dron" unique_id=2009725957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("Mesh_tank")
+
+[node name="Pervane1" type="MeshInstance3D" parent="Dron" unique_id=1213436101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.2, -0.8)
+mesh = SubResource("Mesh_pervane")
+
+[node name="Pervane2" type="MeshInstance3D" parent="Dron" unique_id=495419764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.2, -0.8)
+mesh = SubResource("Mesh_pervane")
+
+[node name="Pervane3" type="MeshInstance3D" parent="Dron" unique_id=1150493824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.2, 0.8)
+mesh = SubResource("Mesh_pervane")
+
+[node name="Pervane4" type="MeshInstance3D" parent="Dron" unique_id=828840618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.2, 0.8)
+mesh = SubResource("Mesh_pervane")
+
+[node name="Arayuz" type="CanvasLayer" parent="." unique_id=1893514295]
+
+[node name="Bilgi" type="Label" parent="Arayuz" unique_id=1696378810]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 70.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Kamera"
