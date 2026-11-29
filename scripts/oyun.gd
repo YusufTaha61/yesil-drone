@@ -3,6 +3,10 @@ extends Node2D
 @export var gorsel_efekt_acik: bool = true
 
 const GEREKEN_DOLUM = 2.0
+const ARKA_PLAN = preload("res://assets/sprites/arka_plan.png")
+const GOL_RESMI = preload("res://assets/sprites/gol.png")
+const SU_IKON = preload("res://assets/sprites/su_ikon.png")
+const DOLUM_SESI = preload("res://assets/sesler/dolum.wav")
 
 var puan = 0
 var su = 0
@@ -11,6 +15,8 @@ var kalan_sure = 60.0
 var hedef_puan = 100
 var dolum_suresi = 0.0
 var oyun_bitti = false
+var su_ikonlari = []
+var ses_calar
 
 @onready var dron = $Dron
 @onready var gol = $Gol
@@ -22,8 +28,45 @@ var oyun_bitti = false
 func _ready():
 	for yazi in $HUD/Gostergeler.get_children():
 		yazi.add_theme_font_size_override("font_size", 28)
+		yazi.add_theme_color_override("font_color", Color.WHITE)
+		yazi.add_theme_color_override("font_outline_color", Color(0.08, 0.27, 0.14))
+		yazi.add_theme_constant_override("outline_size", 8)
+	gorselleri_kur()
 	ipucu("Ok tuşlarıyla uç. Gölde 2 sn bekle, su dolsun. Boşluk: sula")
 	yazilari_guncelle()
+
+func gorselleri_kur():
+	# Arka plan: en arkada
+	var arka = Sprite2D.new()
+	arka.texture = ARKA_PLAN
+	arka.centered = false
+	arka.z_index = -10
+	add_child(arka)
+
+	# Göl resmi: Gol kutusunun tam üstüne oturur, kutunun rengi gizlenir
+	var gol_resmi = Sprite2D.new()
+	gol_resmi.texture = GOL_RESMI
+	gol_resmi.centered = false
+	gol_resmi.position = gol.position
+	gol_resmi.scale = gol.size / GOL_RESMI.get_size()
+	gol_resmi.z_index = -5
+	add_child(gol_resmi)
+	gol.color = Color(0, 0, 0, 0)
+
+	# Su ikonları: sağ üst köşede 3 damla
+	var kutu = HBoxContainer.new()
+	kutu.position = Vector2(get_viewport_rect().size.x - 140, 16)
+	$HUD.add_child(kutu)
+	for i in su_max:
+		var ikon = TextureRect.new()
+		ikon.texture = SU_IKON
+		kutu.add_child(ikon)
+		su_ikonlari.append(ikon)
+
+	# Dolum sesi
+	ses_calar = AudioStreamPlayer.new()
+	ses_calar.stream = DOLUM_SESI
+	add_child(ses_calar)
 
 func _process(delta):
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -60,6 +103,8 @@ func su_doldurma(delta):
 	if dolum_suresi >= GEREKEN_DOLUM:
 		su = su_max
 		dolum_suresi = 0
+		ses_calar.play()
+		ipucu("Depo doldu!")
 		if gorsel_efekt_acik:
 			dolum_efekti()
 
@@ -89,3 +134,8 @@ func yazilari_guncelle():
 	puan_yazi.text = "Puan: %d" % puan
 	su_yazi.text = "Su: %d / %d" % [su, su_max]
 	sure_yazi.text = "Süre: %d" % ceil(kalan_sure)
+	for i in su_ikonlari.size():
+		if i < su:
+			su_ikonlari[i].modulate = Color.WHITE
+		else:
+			su_ikonlari[i].modulate = Color(0.3, 0.3, 0.3, 0.5)
